@@ -1,0 +1,14 @@
+StaticBody3D
+AudioStreamPlayer
+SpotLight3D
+MeshInstance3D
+Area3D
+CollisionShape3D
+Node3D
+WorldEnvironment
+DirectionalLight3D
+Control
+CanvasLayer
+CharacterBody3D
+Button
+Label

@@ -1,0 +1,9 @@
+.import/
+.export/
+.cache/
+.vscode/
+*.translation
+*.mono
+*.tmp
+bin/
+export/

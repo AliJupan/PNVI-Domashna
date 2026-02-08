@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bwgkexukh75wr"]
+
+[ext_resource type="Script" uid="uid://cgxq4ddl8wblm" path="res://toxic_cloud.gd" id="1_8t0gx"]
+[ext_resource type="AudioStream" uid="uid://do3uudne63grw" path="res://assets/sounds/hurt.mp3" id="2_26bog"]
+[ext_resource type="Script" uid="uid://7trq8lvfg31a" path="res://gpu_particles_3d.gd" id="2_ieibu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ieibu"]
+size = Vector3(2.322998, 2.154419, 2.571228)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8t0gx"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector3(0, 0.2, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ieibu"]
+transparency = 1
+albedo_color = Color(0.08, 0, 0, 0.27058825)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_26bog"]
+material = SubResource("StandardMaterial3D_ieibu")
+
+[node name="ToxicCloud" type="Area3D" unique_id=667322856]
+collision_mask = 2
+script = ExtResource("1_8t0gx")
+hurt = ExtResource("2_26bog")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=609356984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028442383, 0.5772095, 0.29629517)
+shape = SubResource("BoxShape3D_ieibu")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1835479342]
+amount = 150
+lifetime = 2.5
+speed_scale = 0.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_8t0gx")
+draw_pass_1 = SubResource("QuadMesh_26bog")
+script = ExtResource("2_ieibu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

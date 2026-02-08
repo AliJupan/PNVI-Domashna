@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://y4g75rwgpnj5"]
+
+[ext_resource type="Script" uid="uid://8x5ttkyrm68q" path="res://purifier_station.gd" id="1_h75qj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h75qj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h75qj"]
+albedo_color = Color(0.060000002, 1, 0.18533343, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u1t31"]
+
+[node name="PurifierStation" type="Area3D" unique_id=188927485]
+script = ExtResource("1_h75qj")
+
+[node name="BoxShape" type="CollisionShape3D" parent="." unique_id=122698771]
+shape = SubResource("BoxShape3D_h75qj")
+
+[node name="BoxMesh" type="MeshInstance3D" parent="." unique_id=995742618]
+material_override = SubResource("StandardMaterial3D_h75qj")
+mesh = SubResource("BoxMesh_u1t31")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bo6qecnc857hh"]
+
+[ext_resource type="Script" uid="uid://c25okm4uk0jv3" path="res://collectible.gd" id="1_svjgs"]
+[ext_resource type="AudioStream" uid="uid://pinmi2nqlo2e" path="res://assets/sounds/pickup.mp3" id="2_ysl24"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_svjgs"]
+
+[node name="Collectible" type="Area3D" unique_id=2090572903]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_svjgs")
+pickup = ExtResource("2_ysl24")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=786105704]
+shape = SubResource("BoxShape3D_svjgs")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1628581413]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d3e1ger3qal5i"]
+
+[ext_resource type="Script" uid="uid://8s1pbwqgswqe" path="res://ui.gd" id="1_b3bc3"]
+
+[node name="Ui" type="CanvasLayer" unique_id=88176456]
+script = ExtResource("1_b3bc3")
+
+[node name="Control" type="Control" parent="." unique_id=689400680]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PollutionBar" type="ProgressBar" parent="Control" unique_id=1468284728]
+layout_mode = 0
+offset_left = 26.0
+offset_right = 257.0
+offset_bottom = 27.0
+
+[node name="TimeLabel" type="Label" parent="Control" unique_id=1924125263]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 5.7190003
+anchor_bottom = 0.6
+offset_left = 527.0
+offset_top = 1.0
+offset_right = 338.24
+
+[node name="ItemsLabel" type="Label" parent="Control" unique_id=1343139073]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 2.8700001
+anchor_bottom = 1.0
+offset_left = 278.0
+offset_top = 1.0
+offset_right = 203.2
+offset_bottom = -16.0
+
+[node name="EndPanel" type="Panel" parent="Control" unique_id=1715371939]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 229.0
+offset_right = 746.0
+offset_bottom = 633.0
+
+[node name="EndText" type="Label" parent="Control/EndPanel" unique_id=373484397]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 64.0
+offset_right = 223.0
+offset_bottom = 87.0
+
+[node name="RetryButton" type="Button" parent="Control/EndPanel" unique_id=1523201369]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 189.0
+offset_right = 368.0
+offset_bottom = 268.0
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="Control/EndPanel" unique_id=1445646942]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 286.0
+offset_right = 367.0
+offset_bottom = 357.0
+text = "Quit"
+
+[node name="End Text2" type="Label" parent="Control/EndPanel" unique_id=63420995]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 145.0
+offset_right = 117.0
+offset_bottom = 168.0
+text = "Press ESC"
+
+[node name="HintLabel" type="Label" parent="Control" unique_id=1923471687]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 117.0
+offset_right = 658.0
+offset_bottom = 140.0
+text = "Press ESC to select"

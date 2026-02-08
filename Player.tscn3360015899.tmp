@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cb7l45dog72ki"]
+
+[ext_resource type="Script" uid="uid://bt7mi1v1tctje" path="res://player.gd" id="1_xhfnw"]
+[ext_resource type="PackedScene" uid="uid://c8y6jpj4w62hf" path="res://assets/Creative_Character_free.glb" id="2_kpjcp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpjcp"]
+size = Vector3(0.31077576, 0.61909485, 0.16680908)
+
+[node name="Player" type="CharacterBody3D" unique_id=1724284363]
+script = ExtResource("1_xhfnw")
+speed = null
+jump_velocity = null
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=2015671779]
+transform = Transform3D(-0.9995245, 0, -0.030835185, 0, 1, 0, 0.030835185, 0, -0.9995245, -0.002, 1.6, 0.413)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=752452717]
+transform = Transform3D(-0.99874747, 0, 0.05003523, 0, 1, 0, -0.05003523, 0, -0.99874747, 0, 0, 0)
+current = true
+
+[node name="Model" parent="." unique_id=695974744 instance=ExtResource("2_kpjcp")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=996501311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019996643, 0.3118515, -0.0063547343)
+shape = SubResource("BoxShape3D_kpjcp")
